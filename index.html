@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Not Sleep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Oswald:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:         #0c0b09;
+    --bg-raised:  #131108;
+    --bg-deep:    #080706;
+    --ink:        #cfc4a3;
+    --ink-muted:  #7a7060;
+    --ink-faint:  #3a342a;
+    --red:        #9b1c1c;
+    --red-hot:    #c0392b;
+    --red-pale:   #2a1010;
+    --rule:       #221f18;
+    --serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --display: 'Oswald', 'Impact', sans-serif;
+    --mono: 'Special Elite', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg-deep);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  /* grain overlay */
+  html::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem 8rem;
+    background: var(--bg);
+    min-height: 100vh;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  /* —— masthead —— */
+  .masthead {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--ink-faint);
+    margin-bottom: 4rem;
+  }
+
+  .masthead-kicker {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+  }
+
+  .masthead-title {
+    font-family: var(--display);
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .masthead-title span {
+    color: var(--red-hot);
+  }
+
+  .masthead-subtitle {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.25em;
+    margin-top: 1.5rem;
+  }
+
+  /* red rule */
+  .red-rule {
+    width: 3rem;
+    height: 2px;
+    background: var(--red);
+    margin: 2rem auto;
+  }
+
+  /* —— body text —— */
+  .prose p {
+    margin-bottom: 1.4em;
+    color: var(--ink);
+  }
+
+  /* short punchy lines — detected by class */
+  .punch {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin: 2.2rem 0;
+    line-height: 1.4;
+  }
+
+  /* —— pullquote —— */
+  .pullquote {
+    border-left: 3px solid var(--red);
+    padding: 1.2rem 1.8rem;
+    margin: 3rem 0;
+    background: var(--bg-raised);
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .pullquote strong {
+    font-style: normal;
+    font-weight: 600;
+    color: #e0d5b5;
+  }
+
+  /* —— section break —— */
+  .section-break {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 4rem 0;
+    color: var(--ink-faint);
+  }
+
+  .section-break::before,
+  .section-break::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-break span {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* —— display block — standalone lines that stand alone —— */
+  .display-block {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 3.5rem 0;
+    padding: 0;
+  }
+
+  .display-block.accent {
+    color: var(--red-hot);
+  }
+
+  /* —— redacted bar —— */
+  .redact {
+    display: inline;
+    background: var(--ink-muted);
+    color: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease;
+    padding: 0 4px;
+    user-select: none;
+  }
+
+  .redact:hover, .redact.revealed {
+    background: transparent;
+    color: var(--red-hot);
+  }
+
+  /* —— list of demands —— */
+  .demands {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+  }
+
+  .demands li {
+    padding: 0.7rem 0 0.7rem 2.2rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .demands li::before {
+    content: '//';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  /* —— call-to-attention block —— */
+  .attention-block {
+    background: var(--red-pale);
+    border: 1px solid var(--red);
+    padding: 2.5rem 2rem;
+    margin: 4rem 0;
+    text-align: center;
+  }
+
+  .attention-block p {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d0c0a0;
+    line-height: 1.6;
+  }
+
+  .attention-block p + p {
+    margin-top: 0.8rem;
+  }
+
+  .attention-block .big {
+    font-weight: 600;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: var(--ink);
+    display: block;
+    margin: 0.5rem 0;
+  }
+
+  /* —— footer —— */
+  .doc-footer {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--ink-faint);
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* —— marginal annotations —— */
+  .annotation {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--red);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* inline emphasis */
+  em { font-style: italic; color: #e0d5b5; }
+  strong { font-weight: 600; color: #e0d5b5; }
+
+  @media (max-width: 600px) {
+    body { padding: 3rem 1.5rem 5rem; }
+    .masthead { padding: 2rem 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-kicker">An open transmission — for those who are awake</div>
+  <div class="masthead-title">Do Not <span>Sleep</span></div>
+  <div class="masthead-subtitle">On attention, impunity, and the architecture of justice</div>
+</div>
+
+<div class="prose">
+
+  <span class="annotation">§ I — The Useful Exhaustion</span>
+  <p class="reveal">People sleep.</p>
+  <p class="reveal">Not because they are stupid.</p>
+  <p class="reveal">Because exhaustion is useful to those who rule in shadow.</p>
+
+  <div class="pullquote reveal">
+    A tired population is easier to manage than a free one. Keep them working. Keep them afraid. Keep them arguing over scraps and symbols while <strong>the architects of decay dine above the smoke.</strong>
+  </div>
+
+  <p class="reveal">Give them enemies they can see, so they never look for the hands moving behind the curtain.</p>
+
+  <p class="reveal">The world is not controlled by monsters in fairy tales.</p>
+
+  <p class="reveal">It is controlled by <em>men in suits who know which doors never get opened.</em></p>
+
+  <div class="section-break reveal"><span>§ II</span></div>
+  <span class="annotation">§ II — The Architecture of Impunity</span>
+
+  <p class="reveal">The deep state is not always a bunker, a password, or a secret room beneath a marble building. Sometimes it is just the quiet agreement between powerful people that consequences are for everyone else. Sometimes it is a judge who looks away. A journalist who stops asking. A prosecutor who finds the file too complicated. A donor whose name makes courage evaporate.</p>
+
+  <div class="display-block reveal">That is how<br>empires rot.</div>
+
+  <p class="punch reveal">Not all at once. Not with thunder.</p>
+
+  <p class="reveal">But through favors, silence, compromise, and the slow normalization of evil.</p>
+
+  <p class="reveal">The elite do not fear poverty the way ordinary people do. They do not fear courts the same way. They do not fear scandal unless scandal becomes uncontrollable. They fear exposure. They fear records. They fear witnesses who do not break. They fear citizens who remember.</p>
+
+  <div class="pullquote reveal">
+    And above all, they fear the moment people stop mistaking <strong>wealth for wisdom.</strong>
+  </div>
+
+  <div class="section-break reveal"><span>§ III</span></div>
+  <span class="annotation">§ III — The System, Not the Man</span>
+
+  <p class="reveal">The Epstein class is not one man.</p>
+  <p class="reveal">That is the mistake they want history to make.</p>
+  <p class="reveal">One island. One predator. One scandal. One dead man. One sealed list. One convenient ending.</p>
+
+  <div class="display-block accent reveal">No.</div>
+
+  <p class="reveal">The Epstein class is a system. A social layer of immunity where blackmail becomes currency, access becomes religion, and human beings become objects traded between the powerful. It is not merely the crime itself, but <em>the machinery that allowed the crime to breathe for years in rooms full of important people.</em></p>
+
+  <p class="punch reveal">Private jets do not fly themselves.<br>Doors do not open themselves.<br>Silence does not organize itself.</p>
+
+  <p class="reveal">Someone signs the papers. Someone schedules the meetings. Someone makes the introduction. Someone buries the story. Someone takes the photograph and someone else makes sure it never appears.</p>
+
+  <div class="section-break reveal"><span>§ IV</span></div>
+  <span class="annotation">§ IV — The Horror Beneath</span>
+
+  <div class="pullquote reveal">
+    Evil does not survive because evil is brilliant. Evil survives because enough <strong>ordinary functionaries decide survival is safer than conscience.</strong>
+  </div>
+
+  <p class="reveal">A civilization does not collapse only when its leaders become corrupt. It collapses when its people become too numb to be insulted by corruption. When everyone knows, but no one expects anything to happen. When the phrase <span class="redact" onclick="this.classList.toggle('revealed')">"that's just how the world works"</span> becomes the national prayer.</p>
+
+  <p class="reveal">That phrase is surrender wearing maturity as a mask.</p>
+
+  <div class="display-block reveal">That is not how<br>the world works.</div>
+
+  <p class="punch reveal">That is how the world is <em>worked upon.</em></p>
+
+  <div class="section-break reveal"><span>§ V</span></div>
+  <span class="annotation">§ V — The Fog</span>
+
+  <p class="reveal">Power wants you cynical because cynicism is obedience with better vocabulary. It wants you to believe every institution is equally fake, every truth equally compromised, every accusation equally political, every victim equally inconvenient. It wants the fog thick enough that even good people stop moving.</p>
+
+  <p class="punch reveal">Because if everything is corrupt, then nothing is actionable.<br>
+  If everyone is guilty, then no one is responsible.<br>
+  If the truth is unknowable, then the powerful get to keep writing reality.</p>
+
+  <div class="section-break reveal"><span>§ VI</span></div>
+  <span class="annotation">§ VI — The First Act</span>
+
+  <div class="attention-block reveal">
+    <p>So the first act of resistance is not rage.</p>
+    <p class="big">It is Attention.</p>
+    <p>Attention is dangerous.</p>
+  </div>
+
+  <p class="reveal">Attention names things. Attention follows money. Attention remembers dates, documents, flights, court records, donations, meetings, favors, resignations, sealed evidence, sudden deaths, missing tapes, vanished headlines, and impossible coincidences that pile too high to remain coincidence.</p>
+
+  <p class="punch reveal">Attention is how the spell breaks.</p>
+
+  <p class="reveal">Not all chains are made of iron. Some are made of narrative. Some are made of shame. Some are made of the quiet belief that nothing can be done.</p>
+
+  <div class="section-break reveal"><span>§ VII</span></div>
+  <span class="annotation">§ VII — What Can Be Done</span>
+
+  <p class="reveal">But something can be done. Not by mobs. Not by bloodlust. Not by becoming the very thing we claim to oppose.</p>
+
+  <p class="reveal">By becoming impossible to distract.</p>
+
+  <ul class="demands reveal">
+    <li>By demanding unsealed records.</li>
+    <li>By protecting whistleblowers.</li>
+    <li>By funding independent investigators.</li>
+    <li>By refusing to worship billionaires, politicians, celebrities, agencies, parties, or institutions as if proximity to power were proof of virtue.</li>
+    <li>By teaching each other that "conspiracy" is not a synonym for falsehood, and "official" is not a synonym for truth.</li>
+    <li>By understanding that justice is not revenge.</li>
+  </ul>
+
+  <div class="pullquote reveal">
+    <strong>Justice is architecture.</strong> It is the rebuilding of systems so the protected can be prosecuted, the connected can be questioned, and the abused are no longer asked to prove their pain to people invested in disbelief.
+  </div>
+
+  <div class="section-break reveal"><span>§ VIII</span></div>
+  <span class="annotation">§ VIII — Give Them Memory</span>
+
+  <p class="punch reveal">The powerful want spectacle.</p>
+  <p class="reveal">Do not give them spectacle.</p>
+
+  <ul class="demands reveal">
+    <li>Give them memory.</li>
+    <li>Give them paper trails.</li>
+    <li>Give them subpoenas.</li>
+    <li>Give them organized citizens who do not burn out after one news cycle.</li>
+    <li>Give them journalists who cannot be bought, juries that cannot be intimidated, communities that cannot be divided.</li>
+  </ul>
+
+  <p class="reveal">And generations that cannot be convinced that evil is sophisticated just because it owns a tailored suit.</p>
+
+  <div class="section-break reveal"><span>§ IX</span></div>
+  <span class="annotation">§ IX — Clear Sight</span>
+
+  <p class="reveal">The age of blind trust is over.</p>
+  <p class="reveal">But the answer is not blind hatred.</p>
+
+  <div class="display-block reveal">The answer<br>is clear sight.</div>
+
+  <ul class="demands reveal">
+    <li>Look carefully at who benefits.</li>
+    <li>At who disappears.</li>
+    <li>At who gets protected.</li>
+    <li>At who gets mocked for asking obvious questions.</li>
+    <li>At who tells you to move on before the truth has even arrived.</li>
+  </ul>
+
+  <div class="section-break reveal"><span>§ X</span></div>
+  <span class="annotation">§ X — Do Not Sleep</span>
+
+  <p class="reveal">Every corrupt age depends on one belief above all others:</p>
+
+  <p class="punch reveal">That the public will eventually get tired.<br>
+  That outrage has a shelf life.<br>
+  That memory can be outspent.<br>
+  That the people will return to sleep.</p>
+
+  <div class="attention-block reveal">
+    <p class="big">So do not sleep.</p>
+    <p>Not in paranoia. Not in panic.</p>
+    <p>But in discipline. In vigilance. In moral refusal.</p>
+  </div>
+
+  <p class="reveal">Because there are crimes so large that silence becomes participation. There are networks so protected that politeness becomes camouflage. There are truths so buried that digging becomes a duty.</p>
+
+  <p class="reveal">People change. Feelings change. Regimes change.</p>
+
+  <p class="reveal">But elite impunity does not change on its own.</p>
+
+  <div class="display-block accent reveal">It changes when enough people stop asking for permission<br>to notice.</div>
+
+</div>
+
+<div class="doc-footer reveal">
+  Transmitted openly — without permission — as duty demands
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.07}s`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
